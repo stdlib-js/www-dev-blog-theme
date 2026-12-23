@@ -83,6 +83,33 @@ On wide viewports, the aside floats in the right margin. On narrow viewports (or
 
 **While editing**, the HTML card shows raw source, not a rendered preview. The aside will not visually look like a margin note in Ghost's Koenig editor. It only takes on its margin position once published and after the theme's scripts run.
 
+## Section links
+
+On each post, section headings (`h2` through `h4`) link to themselves, so that readers can copy a link to a section. A `#` appears beside a heading on hover and keyboard focus. On touch devices, the `#` is always visible.
+
+By default, the link uses the `id` which Ghost generates from the heading text (e.g., "Engine and runtime" becomes `#engine-and-runtime`). **Rewording a heading changes its link**, which breaks any links to that section which have already been shared.
+
+To choose the link yourself, place an empty anchor on its own line before the heading, as in stdlib package READMEs:
+
+```markdown
+<a name="constructor"></a>
+
+## The Complex128Array constructor
+```
+
+The heading now links to `#constructor`. The generated link continues to work, so it is safe to add an anchor to a published post. Because the anchor does not depend on the heading text, the heading can then be reworded without breaking links to `#constructor`.
+
+-   **In a Markdown card**, write the anchor as shown above.
+-   **In the rich-text editor**, add the anchor in its own HTML card (`/html`) directly before the heading.
+
+Anchor names must be unique within a post.
+
+A heading is **not** linked if the heading
+
+-   already contains a link.
+-   has neither an `id` nor an anchor.
+-   repeats the text of an earlier heading in the same Markdown card and does not have its own anchor. Ghost gives both headings the same `id`.
+
 ## License
 
 See [LICENSE][stdlib-license].

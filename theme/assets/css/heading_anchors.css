@@ -1,0 +1,98 @@
+/**
+* @license Apache-2.0
+*
+* Copyright (c) 2026 The Stdlib Authors.
+*
+* Licensed under the Apache License, Version 2.0 (the "License");
+* you may not use this file except in compliance with the License.
+* You may obtain a copy of the License at
+*
+*    http://www.apache.org/licenses/LICENSE-2.0
+*
+* Unless required by applicable law or agreed to in writing, software
+* distributed under the License is distributed on an "AS IS" BASIS,
+* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+* See the License for the specific language governing permissions and
+* limitations under the License.
+*/
+
+/*
+* Styles for section headings which link to themselves.
+*
+* ## Notes
+*
+* -   This stylesheet is a companion to `js/heading_anchors.js`, which adds the links.
+*/
+
+/*
+* Headings should look like headings, not like links.
+*/
+.gh-content .gh-heading-anchor {
+	position: relative;
+	color: inherit;
+	text-decoration: none;
+}
+
+.gh-content .gh-heading-anchor:hover {
+	text-decoration: underline;
+}
+
+.gh-content .gh-heading-anchor:focus-visible {
+	outline: 2px solid var(--stdlib-blue);
+	outline-offset: 2px;
+}
+
+/*
+* Symbol shown in the left margin.
+*
+* ## Notes
+*
+* -   Absolute positioning prevents the symbol from shifting the heading text.
+* -   The second `content` declaration gives the symbol empty alternative text, so that screen readers do not announce it. Browsers without support use the first declaration.
+* -   The symbol must fit within the 20px page margin on small screens.
+* -   The line height offsets the smaller font size, so that the symbol has the same line height as the heading.
+*/
+.gh-content .gh-heading-anchor::before {
+	content: "#";
+	content: "#" / "";
+	position: absolute;
+	right: 100%;
+	padding-right: 0.25em;
+	color: var(--blockquote-color);
+	font-size: 0.7em;
+	font-weight: 400;
+	line-height: 1.6429; /* 1.15 / 0.7 => 1.6429 */
+	opacity: 0;
+}
+
+/*
+* Show the symbol on hover, on keyboard focus, and when a heading is the jump target.
+*
+* ## Notes
+*
+* -   The last selector matches a heading whose author-provided anchor is the jump target.
+*/
+.gh-content .gh-heading-anchor:hover::before,
+.gh-content .gh-heading-anchor:focus-visible::before,
+.gh-content :target > .gh-heading-anchor::before,
+.gh-content :target + .gh-heading-anchor::before {
+	opacity: 1;
+}
+
+/*
+* Always show the symbol on devices which cannot hover.
+*/
+@media (hover: none) {
+	.gh-content .gh-heading-anchor::before {
+		opacity: 1;
+	}
+}
+
+/*
+* Do not print the symbol.
+*/
+@media print {
+	.gh-content .gh-heading-anchor::before {
+		content: none;
+	}
+}
